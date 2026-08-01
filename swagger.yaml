@@ -1,0 +1,136 @@
+openapi: 3.0.0
+info:
+  title: Smart Expense Tracker API
+  description: |
+    Build a REST API to manage personal expenses, supporting:
+    - Add an expense (id, title, amount, category, date)
+    - View all expenses
+    - Filter expenses by category
+    - Calculate total expenses (overall and by category)
+    - Delete an expense
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+    description: Local Server
+
+paths:
+  /expenses:
+    post:
+      summary: Create a new expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExpenseInput"
+      responses:
+        "201":
+          description: Expense created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+
+    get:
+      summary: Get all expenses (optionally filter by category)
+      parameters:
+        - in: query
+          name: category
+          schema:
+            type: string
+          description: Filter expenses by category (e.g., Food, Transport)
+      responses:
+        "200":
+          description: List of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Expense"
+
+  /expenses/total:
+    get:
+      summary: Get total expense amounts overall and grouped by category
+      responses:
+        "200":
+          description: Total summary
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalOverall:
+                    type: number
+                    example: 50
+                  byCategory:
+                    type: object
+                    additionalProperties:
+                      type: number
+                    example:
+                      Food: 40
+                      Transport: 10
+
+  /expenses/monthly-summary:
+    get:
+      summary: Get monthly summary breakdown of expenses
+      responses:
+        "200":
+          description: Monthly breakdown of expenses
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: number
+                example:
+                  "2026-08": 752.00
+
+  /expenses/{id}:
+    delete:
+      summary: Delete an expense by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The unique MongoDB ID of the expense to delete
+      responses:
+        "200":
+          description: Expense deleted successfully
+        "404":
+          description: Expense not found
+
+components:
+  schemas:
+    ExpenseInput:
+      type: object
+      required:
+        - title
+        - amount
+        - category
+        - date
+      properties:
+        title:
+          type: string
+          example: Groceries
+        amount:
+          type: number
+          example: 50.5
+        category:
+          type: string
+          example: Food
+        date:
+          type: string
+          format: date
+          example: "2026-08-01"
+
+    Expense:
+      allOf:
+        - type: object
+          properties:
+            _id:
+              type: string
+              example: "64b8f0a1c2d3e4f5a6b7c8d9"
+        - $ref: "#/components/schemas/ExpenseInput"

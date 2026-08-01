@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="/api-docs" target="_blank" class="docs-btn">📄 Swagger Docs</a>
+      <button id="themeToggleBtn" class="theme-btn" aria-label="Toggle Theme">
+        🌙
+      </button>
+    </nav>
+
+    <div class="container">
+      <header class="header">
+        <h1>Smart Expense Tracker</h1>
+      </header>
+      <!-- Expense form -->
+      <section class="card">
+        <h2>Add New Expense</h2>
+        <form id="expenseForm">
+          <div class="form-row">
+            <input
+              type="text"
+              id="title"
+              placeholder="Title (e.g. Groceries)"
+              required
+            />
+            <input
+              type="number"
+              id="amount"
+              step="0.01"
+              placeholder="Amount"
+              required
+            />
+            <input
+              type="text"
+              id="category"
+              placeholder="Category (e.g. Food)"
+              required
+            />
+            <input type="date" id="date" required />
+            <button type="submit" class="btn btn-primary">Add Expense</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- total Summary Card -->
+      <section class="card summary-card">
+        <div class="summary-box">
+          <h3>Total Overall: <span id="totalOverall">₹0.00</span></h3>
+        </div>
+
+        <!-- category Badges -->
+        <div id="categorySummary" class="category-summary"></div>
+
+        <!-- monthly Breakdown Section -->
+        <div class="monthly-section">
+          <h4>Monthly Breakdown</h4>
+          <div id="monthlySummary" class="monthly-summary"></div>
+        </div>
+      </section>
+
+      <!-- expense List -->
+      <section class="card">
+        <h2>Expenses List</h2>
+        <div class="filter-row">
+          <input
+            type="text"
+            id="filterCategory"
+            placeholder="Filter by category (e.g. Food)"
+          />
+          <button id="filterBtn" class="btn btn-primary">Filter</button>
+          <button id="clearFilterBtn" class="btn btn-secondary">
+            Clear Filter
+          </button>
+        </div>
+
+        <table class="expense-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Amount</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody">
+            <!-- rows injected via JS -->
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
